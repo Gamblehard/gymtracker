@@ -4,6 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Gym Tracker</title>
+  <meta name="theme-color" content="#09090b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gym Tracker" />
+  <link rel="manifest" id="pwa-manifest" />
+  <script>
+    (function () {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#09090b"/><rect x="88" y="196" width="32" height="120" rx="14" fill="#a78bfa"/><rect x="132" y="164" width="40" height="184" rx="18" fill="#8b5cf6"/><rect x="340" y="164" width="40" height="184" rx="18" fill="#8b5cf6"/><rect x="392" y="196" width="32" height="120" rx="14" fill="#a78bfa"/><rect x="172" y="236" width="168" height="40" rx="14" fill="#c4b5fd"/><path d="M150 190 L220 120 L276 164 L362 84" fill="none" stroke="#c4b5fd" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><polyline points="314 84 362 84 362 132" fill="none" stroke="#c4b5fd" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+      const manifest = {
+        name: 'Gambleschlunds Gym Tracker',
+        short_name: 'Gym Tracker',
+        start_url: location.href,
+        scope: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#09090b',
+        theme_color: '#09090b',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestEl = document.getElementById('pwa-manifest');
+      if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
