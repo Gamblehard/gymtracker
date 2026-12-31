@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gym Tracker</title>
+  <title>Gambleschlunds Gym Tracker</title>
   <meta name="theme-color" content="#09090b" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -12,30 +12,32 @@
   <link rel="manifest" id="pwa-manifest" />
   <script>
     (function () {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#09090b"/><rect x="88" y="196" width="32" height="120" rx="14" fill="#a78bfa"/><rect x="132" y="164" width="40" height="184" rx="18" fill="#8b5cf6"/><rect x="340" y="164" width="40" height="184" rx="18" fill="#8b5cf6"/><rect x="392" y="196" width="32" height="120" rx="14" fill="#a78bfa"/><rect x="172" y="236" width="168" height="40" rx="14" fill="#c4b5fd"/><path d="M150 190 L220 120 L276 164 L362 84" fill="none" stroke="#c4b5fd" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><polyline points="314 84 362 84 362 132" fill="none" stroke="#c4b5fd" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-      const manifest = {
-        name: 'Gambleschlunds Gym Tracker',
-        short_name: 'Gym Tracker',
-        start_url: location.href,
-        scope: './',
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#09090b',
-        theme_color: '#09090b',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestEl = document.getElementById('pwa-manifest');
-      if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#09090b"/><rect x="88" y="196" width="32" height="120" rx="14" fill="#a78bfa"/><rect x="132" y="164" width="40" height="184" rx="18" fill="#8b5cf6"/><rect x="340" y="164" width="40" height="184" rx="18" fill="#8b5cf6"/><rect x="392" y="196" width="32" height="120" rx="14" fill="#a78bfa"/><rect x="172" y="236" width="168" height="40" rx="14" fill="#c4b5fd"/><path d="M150 190 L220 120 L276 164 L362 84" fill="none" stroke="#c4b5fd" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><polyline points="314 84 362 84 362 132" fill="none" stroke="#c4b5fd" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: 'Gambleschlunds Gym Tracker',
+          short_name: 'Gym Tracker',
+          start_url: location.href,
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#09090b',
+          theme_color: '#09090b',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestEl = document.getElementById('pwa-manifest');
+        if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+      } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
@@ -68,6 +70,13 @@
     .wheel-item {
       scroll-snap-align: center;
     }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
     body {
       background-color: #09090b;
       color: #f4f4f5;
@@ -75,21 +84,14 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#09090b] text-zinc-100 antialiased selection:bg-violet-500/30 pb-24">
+<body class="min-h-screen bg-[#09090b] text-zinc-100 antialiased selection:bg-violet-500/30 pb-44">
 
   <!-- Sticky Top Header & Active Timers -->
   <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#0d0d12]/95 backdrop-blur-md">
     <div class="relative mx-auto max-w-lg px-3 h-14 flex items-center justify-center">
       <!-- Brand Logo Banner (mittig zentriert) -->
       <div class="h-12 flex items-center justify-center overflow-hidden max-w-full">
-        <img
-          src="image_3b547b.png"
-          alt="Gambleschlunds Gym Tracker"
-          class="h-full w-auto max-w-full object-contain object-center"
-          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
-        />
-        <!-- Fallback-Logo, falls image_3b547b.png nicht im selben Ordner liegt -->
-        <div class="hidden items-center justify-center gap-2.5 h-full">
+        <div class="flex items-center justify-center gap-2.5 h-full">
           <svg class="h-8 w-8 shrink-0 drop-shadow-[0_0_8px_rgba(167,139,250,0.65)]" viewBox="0 0 64 64" fill="none">
             <rect x="6" y="22" width="4" height="20" rx="2" fill="#a78bfa"/>
             <rect x="12" y="18" width="5" height="28" rx="2.5" fill="#8b5cf6"/>
@@ -116,17 +118,6 @@
         <button id="finishWorkoutBtn" class="rounded-full bg-violet-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-violet-400 active:scale-95 transition">
           Beenden
         </button>
-      </div>
-    </div>
-
-    <!-- Rest Timer Bar (Green >= 1min, Orange >= 2min, Red >= 3min) -->
-    <div id="restTimerBar" class="hidden border-t border-zinc-800/80 px-4 py-1.5 transition-colors duration-300 bg-zinc-900/90">
-      <div class="mx-auto max-w-lg flex items-center justify-between text-xs font-medium">
-        <span class="flex items-center gap-1.5">
-          <span id="restTimerDot" class="h-2 w-2 rounded-full bg-zinc-400"></span>
-          <span id="restTimerLabel" class="text-zinc-300">Pause läuft</span>
-        </span>
-        <span id="restTimerText" class="font-bold tabular-nums text-white">00:00</span>
       </div>
     </div>
   </header>
@@ -158,6 +149,193 @@
 
       <!-- Exercise Cards -->
       <div id="workoutExerciseList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB: CARDIO ==================== -->
+    <section id="tab-cardio" class="hidden space-y-4">
+      <!-- Cardio Auswahl-Menü -->
+      <div id="cardioMenuView" class="space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-white">Cardio</h2>
+          <p class="text-[11px] text-zinc-400">Wähle dein Cardio-Training</p>
+        </div>
+
+        <button id="openIntervalSetupBtn" class="w-full rounded-2xl border border-violet-500/40 bg-violet-500/10 p-4 text-left hover:border-violet-400 active:scale-[0.99] transition flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M9 2h6"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white">Intervall Training starten</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">Warm-Up · Phase 1 · Phase 2 · Cooldown</div>
+            </div>
+          </div>
+          <span class="shrink-0 rounded-xl bg-violet-500 px-3 py-1.5 text-xs font-semibold text-zinc-950">Start</span>
+        </button>
+
+        <button id="openSteadySetupBtn" class="w-full rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-left hover:border-emerald-400 active:scale-[0.99] transition flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white">Steady State Cardio</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">Gerät · Zielzeit oder offen · Puls/Pace</div>
+            </div>
+          </div>
+          <span class="shrink-0 rounded-xl bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-zinc-950">Start</span>
+        </button>
+      </div>
+
+      <!-- Intervall-Timer Ansicht -->
+      <div id="cardioTimerView" class="hidden space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div id="ivBadge" class="rounded-full border border-violet-500/40 bg-violet-500/15 px-3.5 py-1 text-xs font-bold text-violet-300">
+            Warm-Up
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="ivSoundBtn" aria-label="Ton an/aus" class="rounded-full border border-zinc-800 bg-zinc-900 p-2 text-zinc-300 hover:text-white active:scale-95 transition">
+              <svg id="ivIconSoundOn" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="ivIconSoundOff" class="h-4 w-4 hidden text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+            <button id="ivResetBtn" class="rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:text-white active:scale-95 transition">
+              Reset
+            </button>
+            <button id="ivBackBtn" class="rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:text-white transition">
+              Abbrechen
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Display Card -->
+        <div class="relative overflow-hidden rounded-3xl border border-zinc-800 bg-[#18181b] px-5 py-8 text-center">
+          <div id="ivGlow" class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-52 w-52 rounded-full bg-violet-500/15 blur-3xl transition-colors duration-500"></div>
+          <div class="relative z-10 space-y-2">
+            <div id="ivPhaseLabel" class="text-sm font-extrabold uppercase tracking-widest text-violet-400">Warm-Up</div>
+            <div id="ivPhaseSub" class="text-xs text-zinc-400">5 Minuten</div>
+            <div id="ivTimerDisplay" class="tabular-nums font-black text-white leading-none tracking-tight py-2" style="font-size: clamp(3.8rem, 20vw, 5.5rem);">
+              05:00
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3.5 py-1 text-[11px] font-medium text-zinc-400">
+              <span id="ivNextDot" class="h-2 w-2 rounded-full bg-violet-400"></span>
+              <span id="ivNextText">Danach: Phase 1 (2 Min.)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fortschrittsbalken -->
+        <div class="space-y-1.5">
+          <div class="w-full h-3 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+            <div id="ivProgressBar" class="h-full bg-violet-500 rounded-full transition-[width] duration-200" style="width: 0%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-semibold text-zinc-500 tabular-nums px-0.5">
+            <span id="ivProgressElapsed">00:00</span>
+            <span>Gesamt: <span id="ivTotalElapsed" class="text-zinc-300">00:00</span></span>
+            <span id="ivProgressTotal">05:00</span>
+          </div>
+        </div>
+
+        <!-- Steuerung -->
+        <div class="grid grid-cols-2 gap-3">
+          <button id="ivStartBtn" class="rounded-2xl bg-violet-500 py-4 text-base font-bold text-zinc-950 hover:bg-violet-400 active:scale-95 transition">
+            Start
+          </button>
+          <button id="ivStopBtn" class="rounded-2xl border border-zinc-700 bg-zinc-800 py-4 text-base font-bold text-white hover:bg-zinc-700 active:scale-95 transition disabled:opacity-40" disabled>
+            Pause
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button id="ivSkipCooldownBtn" class="rounded-xl border border-zinc-800 bg-zinc-900 py-2.5 text-xs font-semibold text-zinc-300 hover:border-zinc-600 transition">
+            Cooldown starten
+          </button>
+          <button id="ivFinishSaveBtn" class="rounded-xl border border-violet-500/40 bg-violet-500/15 py-2.5 text-xs font-semibold text-violet-300 hover:bg-violet-500/25 transition">
+            Speichern &amp; Beenden
+          </button>
+        </div>
+      </div>
+
+      <!-- Steady State Timer Ansicht -->
+      <div id="cardioSteadyView" class="hidden space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div id="ssBadge" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1 text-xs font-bold text-emerald-300 truncate max-w-[55%]">
+            Laufband · Zielzeit
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="ssSoundBtn" aria-label="Ton an/aus" class="rounded-full border border-zinc-800 bg-zinc-900 p-2 text-zinc-300 hover:text-white active:scale-95 transition">
+              <svg id="ssIconSoundOn" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="ssIconSoundOff" class="h-4 w-4 hidden text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+            <button id="ssResetBtn" class="rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300 hover:text-white active:scale-95 transition">
+              Reset
+            </button>
+            <button id="ssBackBtn" class="rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:text-white transition">
+              Abbrechen
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Display Card -->
+        <div class="relative overflow-hidden rounded-3xl border border-zinc-800 bg-[#18181b] px-5 py-8 text-center">
+          <div id="ssGlow" class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-52 w-52 rounded-full bg-emerald-500/15 blur-3xl transition-colors duration-500"></div>
+          <div class="relative z-10 space-y-2">
+            <div id="ssStatusLabel" class="text-sm font-extrabold uppercase tracking-widest text-emerald-400">Steady State läuft</div>
+            <div id="ssNoteDisplay" class="text-xs text-zinc-400 min-h-[1rem]"></div>
+            <div id="ssTimerDisplay" class="tabular-nums font-black text-white leading-none tracking-tight py-2" style="font-size: clamp(3.8rem, 20vw, 5.5rem);">
+              30:00
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3.5 py-1 text-[11px] font-medium text-zinc-400">
+              <span id="ssModeDot" class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span id="ssModeInfo">Modus: Countdown 30 Min.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fortschrittsbalken -->
+        <div class="space-y-1.5">
+          <div class="w-full h-3 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+            <div id="ssProgressBar" class="h-full bg-emerald-500 rounded-full transition-[width] duration-200" style="width: 0%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-semibold text-zinc-500 tabular-nums px-0.5">
+            <span id="ssProgressElapsed">00:00</span>
+            <span id="ssProgressRight">30:00</span>
+          </div>
+        </div>
+
+        <!-- Steuerung -->
+        <div class="grid grid-cols-2 gap-3">
+          <button id="ssStartBtn" class="rounded-2xl bg-emerald-500 py-4 text-base font-bold text-zinc-950 hover:bg-emerald-400 active:scale-95 transition">
+            Start / Weiter
+          </button>
+          <button id="ssStopBtn" class="rounded-2xl border border-zinc-700 bg-zinc-800 py-4 text-base font-bold text-white hover:bg-zinc-700 active:scale-95 transition disabled:opacity-40" disabled>
+            Pause
+          </button>
+        </div>
+
+        <button id="ssFinishSaveBtn" class="w-full rounded-xl border border-emerald-500/40 bg-emerald-500/15 py-3 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition">
+          Speichern &amp; Beenden
+        </button>
+      </div>
     </section>
 
     <!-- ==================== TAB: PLANS ==================== -->
@@ -200,12 +378,17 @@
 
       <!-- Exercise Library Overview -->
       <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 space-y-3">
-        <div>
-          <h3 class="text-sm font-semibold text-white">Übungsbibliothek (<span id="libraryTotalCount">0</span>)</h3>
-          <p class="text-[11px] text-zinc-400">Suche &amp; filtere nach Muskelgruppe</p>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Übungsbibliothek (<span id="libraryTotalCount">0</span>)</h3>
+            <p class="text-[11px] text-zinc-400">Suche &amp; filtere nach Muskelgruppe</p>
+          </div>
+          <button id="openNewExModalBtn" class="shrink-0 rounded-xl bg-violet-500/15 border border-violet-500/30 px-2.5 py-1.5 text-[11px] font-semibold text-violet-300 hover:bg-violet-500/25 active:scale-95 transition">
+            + Neue Übung
+          </button>
         </div>
         <input id="libSearchInput" type="search" placeholder="Übung suchen (z. B. Bankdrücken, Rudern, Squat...)" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500" />
-        <div id="libFilterChips" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+        <div id="libFilterChips" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
         <div id="libExerciseList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
       </div>
     </section>
@@ -294,9 +477,23 @@
 
   </main>
 
+  <!-- Large Bottom Rest Timer Bar (Green >= 1min, Orange >= 2min, Red >= 3min) -->
+  <div id="restTimerBar" class="hidden fixed bottom-[62px] inset-x-0 z-30 border-t border-zinc-700/80 bg-zinc-900/95 backdrop-blur-md px-4 py-3 shadow-2xl transition-colors duration-300">
+    <div class="mx-auto max-w-lg flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span id="restTimerDot" class="h-3.5 w-3.5 rounded-full bg-zinc-400 shrink-0"></span>
+        <div class="leading-tight">
+          <div id="restTimerLabel" class="text-sm font-bold text-zinc-200">Pause läuft</div>
+          <div class="text-[11px] text-zinc-400">Nächster Satz stoppt &amp; startet neu</div>
+        </div>
+      </div>
+      <span id="restTimerText" class="text-4xl font-extrabold tracking-tight tabular-nums text-white leading-none">00:00</span>
+    </div>
+  </div>
+
   <!-- Bottom Navigation -->
   <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-zinc-800/80 bg-[#09090b]/95 backdrop-blur-md">
-    <div class="mx-auto max-w-lg grid grid-cols-4 px-2 py-1.5">
+    <div class="mx-auto max-w-lg grid grid-cols-5 px-1 py-1.5">
       <button data-nav="workout" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6 8v8"/><path d="M18 8v8"/>
@@ -309,9 +506,15 @@
         </svg>
         <span class="text-[10px] font-medium">Pläne</span>
       </button>
+      <button data-nav="cardio" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        <span class="text-[10px] font-medium">Cardio</span>
+      </button>
       <button data-nav="progress" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
         </svg>
         <span class="text-[10px] font-medium">Verlauf</span>
       </button>
@@ -323,6 +526,152 @@
       </button>
     </div>
   </nav>
+
+  <!-- ==================== MODAL: INTERVAL SETUP ==================== -->
+  <div id="intervalSetupModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-t-3xl border-t border-zinc-800 bg-[#18181b] p-5 pb-7 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Intervall Training</h3>
+          <p class="text-[11px] text-zinc-400">Dauer der einzelnen Phasen einstellen</p>
+        </div>
+        <button id="ivSetupCloseBtn" class="text-xs text-zinc-400 hover:text-white px-2 py-1">Schließen</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2.5">
+          <span class="text-xs font-semibold text-zinc-200">Dauer Warm-Up</span>
+          <div class="flex items-center gap-2">
+            <button data-ivkey="warmup" data-delta="-30" class="iv-adj-btn h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-violet-500">−</button>
+            <span id="ivCfgWarmup" class="w-16 text-center text-sm font-bold text-violet-300 tabular-nums">5:00</span>
+            <button data-ivkey="warmup" data-delta="30" class="iv-adj-btn h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-violet-500">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2.5">
+          <span class="text-xs font-semibold text-zinc-200">Dauer Intervall Phase 1</span>
+          <div class="flex items-center gap-2">
+            <button data-ivkey="phase1" data-delta="-30" class="iv-adj-btn h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-violet-500">−</button>
+            <span id="ivCfgPhase1" class="w-16 text-center text-sm font-bold text-violet-300 tabular-nums">2:00</span>
+            <button data-ivkey="phase1" data-delta="30" class="iv-adj-btn h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-violet-500">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2.5">
+          <span class="text-xs font-semibold text-zinc-200">Dauer Intervall Phase 2</span>
+          <div class="flex items-center gap-2">
+            <button data-ivkey="phase2" data-delta="-30" class="iv-adj-btn h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-violet-500">−</button>
+            <span id="ivCfgPhase2" class="w-16 text-center text-sm font-bold text-violet-300 tabular-nums">3:00</span>
+            <button data-ivkey="phase2" data-delta="30" class="iv-adj-btn h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-violet-500">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2.5">
+          <span class="text-xs font-semibold text-zinc-200">Dauer Cooldown</span>
+          <div class="flex items-center gap-2">
+            <button data-ivkey="cooldown" data-delta="-30" class="iv-adj-btn h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-violet-500">−</button>
+            <span id="ivCfgCooldown" class="w-16 text-center text-sm font-bold text-violet-300 tabular-nums">5:00</span>
+            <button data-ivkey="cooldown" data-delta="30" class="iv-adj-btn h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-violet-500">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button id="ivSetupCancelBtn" class="flex-1 rounded-xl border border-zinc-700 bg-zinc-900 py-3 text-xs font-semibold text-zinc-300">Abbrechen</button>
+        <button id="ivSetupStartBtn" class="flex-1 rounded-xl bg-violet-500 py-3 text-xs font-semibold text-zinc-950 hover:bg-violet-400 active:scale-[0.98] transition">Training starten</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: STEADY STATE SETUP ==================== -->
+  <div id="steadySetupModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-t-3xl border-t border-zinc-800 bg-[#18181b] p-5 pb-7 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Steady State Cardio</h3>
+          <p class="text-[11px] text-zinc-400">Gerät, Modus &amp; optionales Ziel festlegen</p>
+        </div>
+        <button id="ssSetupCloseBtn" class="text-xs text-zinc-400 hover:text-white px-2 py-1">Schließen</button>
+      </div>
+
+      <!-- Gerät / Aktivität -->
+      <div class="space-y-1.5">
+        <label class="block text-[11px] font-medium text-zinc-400">Gerät / Aktivität</label>
+        <div id="ssDeviceChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Modus Toggle -->
+      <div class="space-y-1.5">
+        <label class="block text-[11px] font-medium text-zinc-400">Modus</label>
+        <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-zinc-900 p-1 border border-zinc-800">
+          <button data-ssmode="countdown" class="ss-mode-btn rounded-lg py-2 text-xs font-semibold transition">Zielzeit (Countdown)</button>
+          <button data-ssmode="open" class="ss-mode-btn rounded-lg py-2 text-xs font-semibold transition">Offen (Stoppuhr)</button>
+        </div>
+      </div>
+
+      <!-- Ziel-Dauer (nur bei Zielzeit) -->
+      <div id="ssTargetDurationWrap" class="space-y-2.5">
+        <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2.5">
+          <span class="text-xs font-semibold text-zinc-200">Ziel-Dauer</span>
+          <div class="flex items-center gap-2">
+            <button id="ssDurMinusBtn" class="h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-emerald-500">−</button>
+            <span id="ssCfgDuration" class="w-16 text-center text-sm font-bold text-emerald-300 tabular-nums">30 Min</span>
+            <button id="ssDurPlusBtn" class="h-8 w-8 rounded-lg border border-zinc-700 bg-zinc-800 text-sm font-bold text-white hover:border-emerald-500">+</button>
+          </div>
+        </div>
+        <div class="flex gap-1.5">
+          <button data-ssquick="15" class="ss-quick-btn flex-1 rounded-xl border border-zinc-800 bg-zinc-900 py-1.5 text-xs font-semibold text-zinc-300 hover:border-emerald-500/60 transition">15 Min</button>
+          <button data-ssquick="30" class="ss-quick-btn flex-1 rounded-xl border border-zinc-800 bg-zinc-900 py-1.5 text-xs font-semibold text-zinc-300 hover:border-emerald-500/60 transition">30 Min</button>
+          <button data-ssquick="45" class="ss-quick-btn flex-1 rounded-xl border border-zinc-800 bg-zinc-900 py-1.5 text-xs font-semibold text-zinc-300 hover:border-emerald-500/60 transition">45 Min</button>
+          <button data-ssquick="60" class="ss-quick-btn flex-1 rounded-xl border border-zinc-800 bg-zinc-900 py-1.5 text-xs font-semibold text-zinc-300 hover:border-emerald-500/60 transition">60 Min</button>
+        </div>
+      </div>
+
+      <!-- Optionales Ziel / Notiz -->
+      <div>
+        <label for="ssNoteInput" class="block text-[11px] font-medium text-zinc-400 mb-1">Optionales Ziel / Notiz</label>
+        <input id="ssNoteInput" type="text" placeholder="z. B. Zone 2 · Puls 130–140 / Stufe 8" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500" />
+      </div>
+
+      <div class="flex gap-2">
+        <button id="ssSetupCancelBtn" class="flex-1 rounded-xl border border-zinc-700 bg-zinc-900 py-3 text-xs font-semibold text-zinc-300">Abbrechen</button>
+        <button id="ssSetupStartBtn" class="flex-1 rounded-xl bg-emerald-500 py-3 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 active:scale-[0.98] transition">Training starten</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: STEADY STATE FINISH ==================== -->
+  <div id="steadyFinishModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-t-3xl border-t border-zinc-800 bg-[#18181b] p-5 pb-7 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Steady State speichern</h3>
+          <p id="ssFinishSummary" class="text-[11px] text-zinc-400">Optionale Trainingsdetails ergänzen</p>
+        </div>
+        <button id="ssFinishCloseBtn" class="text-xs text-zinc-400 hover:text-white px-2 py-1">Zurück</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div>
+          <label for="ssFinishDist" class="block text-[11px] font-medium text-zinc-400 mb-1">Distanz (km)</label>
+          <input id="ssFinishDist" type="number" step="0.1" min="0" placeholder="5.2" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label for="ssFinishHr" class="block text-[11px] font-medium text-zinc-400 mb-1">Ø Puls (bpm)</label>
+          <input id="ssFinishHr" type="number" min="40" max="230" placeholder="135" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label for="ssFinishCal" class="block text-[11px] font-medium text-zinc-400 mb-1">Kalorien (kcal)</label>
+          <input id="ssFinishCal" type="number" min="0" placeholder="320" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500" />
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button id="ssFinishSkipBtn" class="flex-1 rounded-xl border border-zinc-700 bg-zinc-900 py-3 text-xs font-semibold text-zinc-300 hover:text-white transition">Ohne Details speichern</button>
+        <button id="ssFinishConfirmBtn" class="flex-1 rounded-xl bg-emerald-500 py-3 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 active:scale-[0.98] transition">Speichern</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL: WEIGHT WHEEL PICKER ==================== -->
   <div id="weightModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
@@ -380,7 +729,7 @@
         <button id="addExCloseBtn" class="text-xs text-zinc-400 hover:text-white px-2 py-1">Schließen</button>
       </div>
       <input id="addExSearchInput" type="search" placeholder="Übung suchen..." class="w-full shrink-0 mb-2 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500" />
-      <div id="addExFilterChips" class="flex gap-1.5 overflow-x-auto pb-2 shrink-0"></div>
+      <div id="addExFilterChips" class="flex gap-1.5 overflow-x-auto pb-2 shrink-0 no-scrollbar"></div>
       <div id="addExList" class="space-y-2 overflow-y-auto pr-1"></div>
     </div>
   </div>
@@ -393,14 +742,14 @@
           <h3 class="text-sm font-semibold text-white">Alternativen festlegen</h3>
           <p id="editAltsSub" class="text-[11px] text-zinc-400"></p>
         </div>
-        <button id="editAltsCloseBtn" class="text-xs text-violet-400 hover:text-violet-300 font-semibold px-2 py-1">Speichern</button>
+        <button id="editAltsCloseBtn" class="rounded-lg bg-violet-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-violet-400">Fertig</button>
       </div>
-      <input id="editAltsSearch" type="search" placeholder="Alternative suchen..." class="w-full shrink-0 mb-2.5 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500" />
+      <input id="editAltsSearch" type="search" placeholder="Übung suchen..." class="w-full shrink-0 mb-2 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500" />
       <div id="editAltsList" class="space-y-2 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: MANUAL SESSION LOG ==================== -->
+  <!-- ==================== MODAL: MANUAL LOG ==================== -->
   <div id="manualModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
     <div class="w-full max-w-lg rounded-t-3xl border-t border-zinc-800 bg-[#18181b] p-5 pb-7 space-y-4">
       <div class="flex items-center justify-between">
@@ -408,28 +757,74 @@
         <button id="manualCloseTopBtn" class="text-xs text-zinc-400 hover:text-white px-2 py-1">Schließen</button>
       </div>
       <div class="space-y-3">
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Datum</label>
-            <input id="manualDate" type="date" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Dauer (Minuten)</label>
-            <input id="manualDuration" type="number" min="5" max="240" value="55" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
-          </div>
+        <div>
+          <label for="manualDate" class="block text-[11px] font-medium text-zinc-400 mb-1">Datum</label>
+          <input id="manualDate" type="date" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
         </div>
         <div>
-          <label class="block text-[11px] font-medium text-zinc-400 mb-1">Trainingstag</label>
+          <label for="manualDay" class="block text-[11px] font-medium text-zinc-400 mb-1">Trainingstag</label>
           <select id="manualDay" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500"></select>
         </div>
-        <div>
-          <label class="block text-[11px] font-medium text-zinc-400 mb-1">Geschätztes Gesamtvolumen (kg)</label>
-          <input id="manualVolume" type="number" min="0" step="50" value="4200" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="manualDuration" class="block text-[11px] font-medium text-zinc-400 mb-1">Dauer (Min.)</label>
+            <input id="manualDuration" type="number" min="1" value="45" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
+          </div>
+          <div>
+            <label for="manualVolume" class="block text-[11px] font-medium text-zinc-400 mb-1">Volumen (kg)</label>
+            <input id="manualVolume" type="number" min="0" value="4000" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
+          </div>
         </div>
       </div>
       <div class="flex gap-2">
         <button id="manualCancelBtn" class="flex-1 rounded-xl border border-zinc-700 bg-zinc-900 py-2.5 text-xs font-semibold text-zinc-300">Abbrechen</button>
-        <button id="manualSaveBtn" class="flex-1 rounded-xl bg-violet-500 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-violet-400">Speichern</button>
+        <button id="manualSaveBtn" class="flex-1 rounded-xl bg-violet-500 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-violet-400 active:scale-[0.98] transition">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CREATE NEW EXERCISE ==================== -->
+  <div id="newExModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-t-3xl border-t border-zinc-800 bg-[#18181b] p-5 pb-7 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Neue Übung erstellen</h3>
+        <button id="newExCloseBtn" class="text-xs text-zinc-400 hover:text-white px-2 py-1">Schließen</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="newExName" class="block text-[11px] font-medium text-zinc-400 mb-1">Name der Übung</label>
+          <input id="newExName" type="text" placeholder="z. B. Brustpresse (Maschine)" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500" />
+        </div>
+        <div>
+          <label for="newExGroup" class="block text-[11px] font-medium text-zinc-400 mb-1">Muskelgruppe</label>
+          <select id="newExGroup" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500">
+            <option value="Brust">Brust</option>
+            <option value="Rücken">Rücken</option>
+            <option value="Schultern">Schultern</option>
+            <option value="Beine">Beine</option>
+            <option value="Arme">Arme</option>
+            <option value="Core">Core</option>
+            <option value="Mobilität">Mobilität</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="newExWeight" class="block text-[11px] font-medium text-zinc-400 mb-1">Startgewicht (kg)</label>
+            <input id="newExWeight" type="number" step="0.5" min="0" value="20" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
+          </div>
+          <div>
+            <label for="newExReps" class="block text-[11px] font-medium text-zinc-400 mb-1">Standard-Wdh.</label>
+            <input id="newExReps" type="number" min="1" max="120" value="10" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2.5 cursor-pointer">
+          <input id="newExUnilateral" type="checkbox" class="h-4 w-4 rounded accent-violet-500" />
+          <span class="text-xs text-zinc-200">Einarmig / Unilateral <span class="text-zinc-500">(4 Sätze, je 0,5 Satz)</span></span>
+        </label>
+      </div>
+      <div class="flex gap-2">
+        <button id="newExCancelBtn" class="flex-1 rounded-xl border border-zinc-700 bg-zinc-900 py-2.5 text-xs font-semibold text-zinc-300">Abbrechen</button>
+        <button id="newExSaveBtn" class="flex-1 rounded-xl bg-violet-500 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-violet-400 active:scale-[0.98] transition">Erstellen</button>
       </div>
     </div>
   </div>
@@ -440,27 +835,28 @@
   <script>
     // ==================== DATA & CONSTANTS ====================
     const STORAGE_KEY = 'gym_tracker_state_v2';
-    const MUSCLE_GROUPS = ['Alle', 'Brust', 'Rücken', 'Schultern', 'Beine & Po', 'Arme', 'Core'];
+    const MUSCLE_GROUPS = ['Alle', 'Brust', 'Rücken', 'Schultern', 'Beine', 'Arme', 'Core', 'Mobilität'];
 
+    // All 43 predefined exercises
     const EXERCISES = [
-      // User's original 19 exercises
-      { id: 'flys', name: 'Flys (Brust)', group: 'Brust', defaultWeight: 45, defaultReps: 10 },
+      // Original 19 exercises
+      { id: 'flys', name: 'Flys', group: 'Brust', defaultWeight: 45, defaultReps: 10 },
       { id: 'rev_flys', name: 'Reverse Flys', group: 'Schultern', defaultWeight: 35, defaultReps: 12 },
       { id: 'lat_raise_cable', name: 'Seitheben (Kabelzug)', group: 'Schultern', defaultWeight: 7.5, defaultReps: 12 },
       { id: 'lat_pulldown_close', name: 'Latzug (enger Griff)', group: 'Rücken', defaultWeight: 60, defaultReps: 10 },
-      { id: 'leg_press', name: 'Beinpresse', group: 'Beine & Po', defaultWeight: 140, defaultReps: 10 },
+      { id: 'leg_press', name: 'Beinpresse', group: 'Beine', defaultWeight: 140, defaultReps: 10 },
       { id: 'deadlift', name: 'Deadlifts', group: 'Rücken', defaultWeight: 100, defaultReps: 8 },
-      { id: 'leg_ext', name: 'Beinstrecker', group: 'Beine & Po', defaultWeight: 55, defaultReps: 12 },
-      { id: 'leg_curl', name: 'Beinbeuger', group: 'Beine & Po', defaultWeight: 45, defaultReps: 12 },
-      { id: 'calf_raise', name: 'Wadenheben (Maschine)', group: 'Beine & Po', defaultWeight: 70, defaultReps: 15 },
+      { id: 'leg_ext', name: 'Beinstrecker', group: 'Beine', defaultWeight: 55, defaultReps: 12 },
+      { id: 'leg_curl', name: 'Beinbeuger', group: 'Beine', defaultWeight: 45, defaultReps: 12 },
+      { id: 'calf_raise', name: 'Wadenheben (Maschine)', group: 'Beine', defaultWeight: 70, defaultReps: 15 },
       { id: 'shoulder_press_mach', name: 'Schulterpresse (Maschine)', group: 'Schultern', defaultWeight: 40, defaultReps: 10 },
       { id: 'incline_press_mach', name: 'Schrägbankdrücken (Maschine)', group: 'Brust', defaultWeight: 50, defaultReps: 10 },
       { id: 'hammer_curl_seated', name: 'Hammercurls (sitzend)', group: 'Arme', defaultWeight: 14, defaultReps: 10 },
       { id: 'bayesian_curl', name: 'Bayesian Curls (Kabel)', group: 'Arme', defaultWeight: 12.5, defaultReps: 12 },
       { id: 'tricep_pushdown', name: 'Triceps Pushdowns', group: 'Arme', defaultWeight: 25, defaultReps: 12 },
-      { id: 'tricep_one_arm', name: 'Trizepsdrücken einarmig', group: 'Arme', defaultWeight: 10, defaultReps: 12 },
-      { id: 'sidebends', name: 'Sidebends (Kurzhantel)', group: 'Core', defaultWeight: 20, defaultReps: 12 },
-      { id: 'woodchopper', name: 'Woodchoppers (Kabelzug)', group: 'Core', defaultWeight: 15, defaultReps: 12, hasHeight: true },
+      { id: 'tricep_one_arm', name: 'Trizepsdrücken einarmig', group: 'Arme', defaultWeight: 10, defaultReps: 12, unilateral: true },
+      { id: 'sidebends', name: 'Sidebends (Kurzhantel)', group: 'Core', defaultWeight: 20, defaultReps: 12, unilateral: true },
+      { id: 'woodchopper', name: 'Woodchoppers (Kabelzug)', group: 'Core', defaultWeight: 15, defaultReps: 12, hasHeight: true, unilateral: true },
       { id: 'landmine_rot', name: 'Landmine Rotation', group: 'Core', defaultWeight: 25, defaultReps: 10 },
       { id: 'jefferson_curl', name: 'Jefferson Curls (KH)', group: 'Core', defaultWeight: 12, defaultReps: 8 },
       // Extra classic gym exercises
@@ -471,19 +867,24 @@
       { id: 'pullup', name: 'Klimmzüge', group: 'Rücken', defaultWeight: 0, defaultReps: 8 },
       { id: 'row_cable', name: 'Rudern am Kabelzug', group: 'Rücken', defaultWeight: 55, defaultReps: 10 },
       { id: 'row_bb', name: 'Langhantel-Rudern', group: 'Rücken', defaultWeight: 65, defaultReps: 10 },
-      { id: 'row_db', name: 'Kurzhantel-Rudern', group: 'Rücken', defaultWeight: 26, defaultReps: 10 },
+      { id: 'row_db', name: 'Kurzhantel-Rudern', group: 'Rücken', defaultWeight: 26, defaultReps: 10, unilateral: true },
       { id: 'face_pull', name: 'Face Pulls', group: 'Schultern', defaultWeight: 17.5, defaultReps: 15 },
       { id: 'ohp_bb', name: 'Overhead Press (LH)', group: 'Schultern', defaultWeight: 42.5, defaultReps: 8 },
       { id: 'lat_raise_db', name: 'Seitheben (Kurzhantel)', group: 'Schultern', defaultWeight: 10, defaultReps: 12 },
-      { id: 'squat_bb', name: 'Kniebeugen (Langhantel)', group: 'Beine & Po', defaultWeight: 90, defaultReps: 8 },
-      { id: 'rdl_bb', name: 'Romanian Deadlift (LH)', group: 'Beine & Po', defaultWeight: 80, defaultReps: 10 },
-      { id: 'hip_thrust', name: 'Hip Thrusts', group: 'Beine & Po', defaultWeight: 90, defaultReps: 10 },
-      { id: 'bulgarian_split', name: 'Bulgarian Split Squats', group: 'Beine & Po', defaultWeight: 16, defaultReps: 10 },
+      { id: 'squat_bb', name: 'Kniebeugen (Langhantel)', group: 'Beine', defaultWeight: 90, defaultReps: 8 },
+      { id: 'rdl_bb', name: 'Romanian Deadlift (LH)', group: 'Beine', defaultWeight: 80, defaultReps: 10 },
+      { id: 'hip_thrust', name: 'Hip Thrusts', group: 'Beine', defaultWeight: 90, defaultReps: 10 },
+      { id: 'bulgarian_split', name: 'Bulgarian Split Squats', group: 'Beine', defaultWeight: 16, defaultReps: 10, unilateral: true },
       { id: 'bicep_curl_bar', name: 'Bizepscurls (SZ/LH)', group: 'Arme', defaultWeight: 30, defaultReps: 10 },
       { id: 'skull_crusher', name: 'Skull Crushers', group: 'Arme', defaultWeight: 25, defaultReps: 10 },
       { id: 'plank', name: 'Plank (Gewicht)', group: 'Core', defaultWeight: 10, defaultReps: 60 },
       { id: 'crunch_cable', name: 'Cable Crunches', group: 'Core', defaultWeight: 35, defaultReps: 15 },
-      { id: 'leg_raise', name: 'Beinheben hängend', group: 'Core', defaultWeight: 0, defaultReps: 12 }
+      { id: 'leg_raise', name: 'Beinheben hängend', group: 'Core', defaultWeight: 0, defaultReps: 12 },
+      { id: 'shoulder_press_db', name: 'Schulterpresse (Kurzhantel)', group: 'Schultern', defaultWeight: 18, defaultReps: 10 },
+      { id: 'tricep_pushdown_mach', name: 'Triceps Pushdowns (Maschine)', group: 'Arme', defaultWeight: 30, defaultReps: 12 },
+      // Mobilität & Rücken/Hüfte
+      { id: 'pelvic_tilt_seated', name: 'Einrunden/Aufrichten (Sitzen)', group: 'Mobilität', defaultWeight: 0, defaultReps: 12, desc: 'Hüfte öffnen und schließen (Becken kippen)' },
+      { id: 'kettlebell_twerk', name: 'Kettlebell Twerk', group: 'Mobilität', defaultWeight: 12, defaultReps: 12, desc: 'Einrunden/Aufrichten im Stehen mit Kettlebell' }
     ];
 
     const EX_MAP = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
@@ -491,8 +892,8 @@
     // Minimalist SVG pictograms with violet direction arrows
     function getExerciseSvg(id) {
       const common = 'class="w-12 h-12 shrink-0 rounded-xl bg-zinc-900 border border-zinc-800 p-1 text-zinc-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
-      const arrow = '#a78bfa'; // violet-400
-      const equip = '#71717a'; // zinc-500
+      const arrow = '#a78bfa';
+      const equip = '#71717a';
 
       const svgs = {
         flys: `<svg ${common}><circle cx="32" cy="14" r="5"/><line x1="32" y1="19" x2="32" y2="42"/><path d="M16 28 Q22 24 32 28 Q42 24 48 28"/><path d="M14 30 L26 24" stroke="${arrow}" stroke-width="2.2"/><path d="M50 30 L38 24" stroke="${arrow}" stroke-width="2.2"/><polyline points="23 22 26 24 24 27" stroke="${arrow}" stroke-width="2"/><polyline points="41 22 38 24 40 27" stroke="${arrow}" stroke-width="2"/></svg>`,
@@ -505,13 +906,14 @@
         leg_curl: `<svg ${common}><line x1="14" y1="40" x2="50" y2="40" stroke="${equip}"/><circle cx="20" cy="22" r="4.5"/><line x1="20" y1="27" x2="24" y2="38"/><line x1="24" y1="38" x2="38" y2="38"/><line x1="38" y1="38" x2="44" y2="50"/><path d="M50 38 Q50 50 38 52" stroke="${arrow}" stroke-width="2.2"/><polyline points="42 49 38 52 42 55" stroke="${arrow}" stroke-width="2"/></svg>`,
         calf_raise: `<svg ${common}><line x1="18" y1="54" x2="46" y2="54" stroke="${equip}"/><circle cx="32" cy="14" r="4.5"/><line x1="32" y1="19" x2="32" y2="38"/><line x1="32" y1="38" x2="29" y2="50"/><line x1="32" y1="38" x2="35" y2="50"/><path d="M46 48 L46 28" stroke="${arrow}" stroke-width="2.2"/><polyline points="42 32 46 28 50 32" stroke="${arrow}" stroke-width="2"/></svg>`,
         woodchopper: `<svg ${common}><line x1="12" y1="10" x2="12" y2="54" stroke="${equip}"/><circle cx="34" cy="16" r="4.5"/><line x1="34" y1="21" x2="34" y2="40"/><line x1="34" y1="40" x2="28" y2="54"/><line x1="34" y1="40" x2="40" y2="54"/><path d="M18 16 L48 44" stroke="${arrow}" stroke-width="2.2"/><polyline points="43 44 48 44 48 39" stroke="${arrow}" stroke-width="2"/></svg>`,
+        pelvic_tilt_seated: `<svg ${common}><line x1="16" y1="42" x2="36" y2="42" stroke="${equip}"/><line x1="20" y1="42" x2="20" y2="54" stroke="${equip}"/><circle cx="28" cy="16" r="4.5"/><path d="M28 21 Q22 30 28 40" stroke="currentColor"/><line x1="28" y1="40" x2="42" y2="40"/><line x1="42" y1="40" x2="42" y2="54"/><path d="M36 22 Q44 28 38 35" stroke="${arrow}" stroke-width="2.2"/><polyline points="35 32 38 35 41 32" stroke="${arrow}" stroke-width="2"/></svg>`,
+        kettlebell_twerk: `<svg ${common}><circle cx="22" cy="18" r="4.5"/><path d="M24 23 Q30 28 34 38"/><line x1="34" y1="38" x2="32" y2="54"/><line x1="25" y1="26" x2="22" y2="40"/><circle cx="22" cy="45" r="4.2" stroke="${equip}"/><path d="M38 18 Q46 24 44 34" stroke="${arrow}" stroke-width="2.2"/><polyline points="41 31 44 34 47 31" stroke="${arrow}" stroke-width="2"/></svg>`,
       };
       if (svgs[id]) return svgs[id];
 
-      // Generic sleek pictogram for remaining library exercises
       const ex = EX_MAP[id];
       const g = ex ? ex.group : 'Brust';
-      if (g === 'Beine & Po') {
+      if (g === 'Beine') {
         return `<svg ${common}><circle cx="32" cy="14" r="4.5"/><line x1="32" y1="19" x2="32" y2="34"/><line x1="32" y1="34" x2="24" y2="44"/><line x1="24" y1="44" x2="26" y2="54"/><line x1="32" y1="34" x2="40" y2="44"/><line x1="40" y1="44" x2="38" y2="54"/><path d="M48 46 L48 22" stroke="${arrow}" stroke-width="2.2"/><polyline points="44 26 48 22 52 26" stroke="${arrow}" stroke-width="2"/></svg>`;
       }
       if (g === 'Core') {
@@ -521,6 +923,42 @@
         return `<svg ${common}><circle cx="28" cy="16" r="4.5"/><line x1="28" y1="21" x2="28" y2="44"/><polyline points="28 28 38 34 44 22"/><path d="M46 36 Q50 28 46 18" stroke="${arrow}" stroke-width="2.2"/><polyline points="42 22 46 18 50 22" stroke="${arrow}" stroke-width="2"/></svg>`;
       }
       return `<svg ${common}><circle cx="32" cy="16" r="4.5"/><line x1="32" y1="21" x2="32" y2="42"/><line x1="20" y1="28" x2="44" y2="28"/><path d="M32 38 L32 18" stroke="${arrow}" stroke-width="2.2"/><polyline points="28 22 32 18 36 22" stroke="${arrow}" stroke-width="2"/></svg>`;
+    }
+
+    // Compact muscle-map SVG highlighting the muscle groups covered by a plan
+    function getPlanMuscles(plan) {
+      const set = new Set();
+      (plan.items || []).forEach(item => {
+        const ex = EX_MAP[item.id];
+        if (ex && ex.group) set.add(ex.group === 'Beine & Po' ? 'Beine' : ex.group);
+      });
+      return set;
+    }
+
+    function getPlanMuscleSvg(plan, sizeClass = 'w-6 h-6') {
+      const m = getPlanMuscles(plan);
+      const on = '#a78bfa';
+      const off = '#3f3f46';
+      const hasChest = m.has('Brust');
+      const hasBack = m.has('Rücken');
+      const hasShoulders = m.has('Schultern');
+      const hasLegs = m.has('Beine');
+      const hasArms = m.has('Arme');
+      const hasCore = m.has('Core');
+      const titleText = m.size ? `Muskelgruppen: ${[...m].join(', ')}` : 'Noch keine Muskelgruppen';
+      return `<svg class="${sizeClass} shrink-0" viewBox="0 0 36 36" fill="none" role="img" aria-label="${titleText}">
+        <title>${titleText}</title>
+        <circle cx="18" cy="4.8" r="2.6" fill="#71717a"/>
+        <rect x="9.5" y="8.6" width="4.2" height="3.2" rx="1.6" fill="${hasShoulders ? on : off}"/>
+        <rect x="22.3" y="8.6" width="4.2" height="3.2" rx="1.6" fill="${hasShoulders ? on : off}"/>
+        <rect x="13.8" y="8.8" width="8.4" height="4.8" rx="1.6" fill="${hasChest ? on : (hasBack ? '#8b5cf6' : off)}"/>
+        ${hasBack ? `<rect x="12.2" y="10.2" width="1.8" height="7" rx="0.9" fill="${on}" opacity="0.85"/><rect x="22" y="10.2" width="1.8" height="7" rx="0.9" fill="${on}" opacity="0.85"/>` : ''}
+        <rect x="14.2" y="14.3" width="7.6" height="5.4" rx="1.5" fill="${hasCore ? on : off}"/>
+        <rect x="7.8" y="12.4" width="3.1" height="8.6" rx="1.5" fill="${hasArms ? on : off}"/>
+        <rect x="25.1" y="12.4" width="3.1" height="8.6" rx="1.5" fill="${hasArms ? on : off}"/>
+        <rect x="13.6" y="20.6" width="3.8" height="12.4" rx="1.8" fill="${hasLegs ? on : off}"/>
+        <rect x="18.6" y="20.6" width="3.8" height="12.4" rx="1.8" fill="${hasLegs ? on : off}"/>
+      </svg>`;
     }
 
     // ==================== DEFAULT STATE ====================
@@ -536,18 +974,19 @@
         activePlanId: 'plan_a',
         timeoutMinutes: 45,
         woodchopperHeight: 'mitte',
+        customExercises: [],
         plans: [
           {
             id: 'plan_a',
             name: 'Tag A: Oberkörper',
             items: [
-              { id: 'incline_press_mach', sets: 2, alts: ['bench_db', 'bench_bb', 'dips_chest'] },
-              { id: 'flys', sets: 2, alts: ['cable_crossover'] },
+              { id: 'incline_press_mach', sets: 2, alts: ['bench_db', 'bench_bb', 'dips_chest', 'flys'] },
+              { id: 'flys', sets: 2, alts: ['cable_crossover', 'bench_bb', 'incline_press_mach'] },
               { id: 'lat_pulldown_close', sets: 2, alts: ['pullup', 'row_cable'] },
-              { id: 'shoulder_press_mach', sets: 2, alts: ['ohp_bb'] },
+              { id: 'shoulder_press_mach', sets: 2, alts: ['ohp_bb', 'shoulder_press_db'] },
               { id: 'lat_raise_cable', sets: 2, alts: ['lat_raise_db'] },
               { id: 'bayesian_curl', sets: 2, alts: ['hammer_curl_seated', 'bicep_curl_bar'] },
-              { id: 'tricep_pushdown', sets: 2, alts: ['tricep_one_arm', 'skull_crusher'] },
+              { id: 'tricep_pushdown', sets: 2, alts: ['tricep_one_arm', 'skull_crusher', 'tricep_pushdown_mach'] },
             ]
           },
           {
@@ -616,6 +1055,14 @@
     }
 
     let state = loadState();
+    if (Array.isArray(state.customExercises)) {
+      state.customExercises.forEach(ce => {
+        if (!EX_MAP[ce.id]) {
+          EXERCISES.push(ce);
+          EX_MAP[ce.id] = ce;
+        }
+      });
+    }
     let restStartedAt = null;
     let timerInterval = null;
     let chartInstance = null;
@@ -636,6 +1083,15 @@
 
     function getActivePlan() {
       return state.plans.find(p => p.id === state.activePlanId) || state.plans[0];
+    }
+
+    function fmtSetCount(n) {
+      return Number.isInteger(n) ? String(n) : n.toFixed(1).replace('.', ',');
+    }
+
+    function getDefaultSetCount(ex, planSets) {
+      if (ex && ex.unilateral) return Math.max(4, (planSets || 2) * 2);
+      return planSets || 2;
     }
 
     function ensureSets(exId, defaultCount = 2) {
@@ -663,7 +1119,6 @@
     function updateTimers() {
       const cw = state.currentWorkout;
       const wrap = document.getElementById('sessionTimerWrap');
-      const sub = document.getElementById('headerSubtitle');
 
       if (cw.startedAt) {
         const now = Date.now();
@@ -676,11 +1131,9 @@
         wrap.classList.remove('hidden');
         wrap.classList.add('flex');
         document.getElementById('sessionTimerText').textContent = fmtTime(elapsedSec);
-        if (sub) sub.textContent = getActivePlan().name;
       } else {
         wrap.classList.add('hidden');
         wrap.classList.remove('flex');
-        if (sub) sub.textContent = 'Bereit für dein Training';
       }
 
       const restBar = document.getElementById('restTimerBar');
@@ -690,25 +1143,26 @@
         document.getElementById('restTimerText').textContent = fmtTime(rSec);
         const dot = document.getElementById('restTimerDot');
         const label = document.getElementById('restTimerLabel');
+        const baseCls = 'fixed bottom-[62px] inset-x-0 z-30 border-t backdrop-blur-md px-4 py-3 shadow-2xl transition-colors duration-300';
         if (rSec >= 180) {
-          restBar.className = 'border-t border-rose-500/40 bg-rose-500/15 px-4 py-1.5 transition-colors duration-300';
-          dot.className = 'h-2 w-2 rounded-full bg-rose-400';
-          label.className = 'text-rose-200';
+          restBar.className = `${baseCls} border-rose-500/60 bg-rose-950/95`;
+          dot.className = 'h-3.5 w-3.5 rounded-full bg-rose-400 shrink-0';
+          label.className = 'text-sm font-bold text-rose-200';
           label.textContent = 'Pause (> 3 Min.)';
         } else if (rSec >= 120) {
-          restBar.className = 'border-t border-amber-500/40 bg-amber-500/15 px-4 py-1.5 transition-colors duration-300';
-          dot.className = 'h-2 w-2 rounded-full bg-amber-400';
-          label.className = 'text-amber-200';
+          restBar.className = `${baseCls} border-amber-500/60 bg-amber-950/95`;
+          dot.className = 'h-3.5 w-3.5 rounded-full bg-amber-400 shrink-0';
+          label.className = 'text-sm font-bold text-amber-200';
           label.textContent = 'Pause (> 2 Min.)';
         } else if (rSec >= 60) {
-          restBar.className = 'border-t border-emerald-500/40 bg-emerald-500/15 px-4 py-1.5 transition-colors duration-300';
-          dot.className = 'h-2 w-2 rounded-full bg-emerald-400';
-          label.className = 'text-emerald-200';
+          restBar.className = `${baseCls} border-emerald-500/60 bg-emerald-950/95`;
+          dot.className = 'h-3.5 w-3.5 rounded-full bg-emerald-400 shrink-0';
+          label.className = 'text-sm font-bold text-emerald-200';
           label.textContent = 'Pause (> 1 Min.)';
         } else {
-          restBar.className = 'border-t border-zinc-800/80 bg-zinc-900/90 px-4 py-1.5 transition-colors duration-300';
-          dot.className = 'h-2 w-2 rounded-full bg-zinc-400';
-          label.className = 'text-zinc-300';
+          restBar.className = `${baseCls} border-zinc-700/80 bg-zinc-900/95`;
+          dot.className = 'h-3.5 w-3.5 rounded-full bg-zinc-400 shrink-0';
+          label.className = 'text-sm font-bold text-zinc-200';
           label.textContent = 'Pause läuft';
         }
       } else {
@@ -766,7 +1220,7 @@
       const dayRow = document.getElementById('daySelectorRow');
       dayRow.innerHTML = state.plans.map(p => {
         const active = p.id === state.activePlanId;
-        return `<button data-plan="${p.id}" class="plan-pill shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${active ? 'border-violet-500 bg-violet-500/20 text-violet-300' : 'border-zinc-800 bg-[#18181b] text-zinc-400 hover:text-zinc-200'}">${p.name}</button>`;
+        return `<button data-plan="${p.id}" class="plan-pill shrink-0 flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${active ? 'border-violet-500 bg-violet-500/20 text-violet-300' : 'border-zinc-800 bg-[#18181b] text-zinc-400 hover:text-zinc-200'}"><span>${p.name}</span>${getPlanMuscleSvg(p, 'w-6 h-6')}</button>`;
       }).join('');
       dayRow.querySelectorAll('.plan-pill').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -794,16 +1248,17 @@
       listEl.innerHTML = '';
 
       plan.items.forEach((planItem, itemIdx) => {
-        const swapKey = `${plan.id}_${itemIdx}`;
+        const swapKey = `${plan.id}_${itemIdx}_${planItem.id}`;
         const activeId = state.currentWorkout.swaps[swapKey] || planItem.id;
         const ex = EX_MAP[activeId];
         if (!ex) return;
 
-        const sets = ensureSets(activeId, planItem.sets || 2);
+        const setFactor = ex.unilateral ? 0.5 : 1;
+        const sets = ensureSets(activeId, getDefaultSetCount(ex, planItem.sets));
         sets.forEach(s => {
-          totalSets++;
+          totalSets += setFactor;
           if (s.done) {
-            doneSets++;
+            doneSets += setFactor;
             totalVol += Number(s.weight) * Number(s.reps);
           }
         });
@@ -824,7 +1279,7 @@
 
         const setsHtml = sets.map((s, idx) => `
           <div class="grid grid-cols-[28px_1fr_auto_auto] items-center gap-2 rounded-xl border px-2.5 py-2 transition ${s.done ? 'border-violet-500/30 bg-violet-500/10' : 'border-zinc-800/80 bg-zinc-900/70'}">
-            <span class="text-xs font-semibold text-zinc-400 text-center tabular-nums">${idx + 1}</span>
+            <span class="text-xs font-semibold text-zinc-400 text-center tabular-nums">${ex.unilateral ? ((idx + 1) * 0.5).toFixed(1).replace('.', ',') : (idx + 1)}</span>
             <button data-ex="${activeId}" data-idx="${idx}" class="weight-trigger flex items-center justify-center gap-1 rounded-lg border border-zinc-700/80 bg-zinc-800/90 px-2.5 py-1.5 text-sm font-bold text-white hover:border-violet-500/60 active:scale-[0.97] transition tabular-nums">
               <span>${Number(s.weight).toFixed(1)}</span>
               <span class="text-[11px] font-normal text-zinc-400">kg</span>
@@ -849,7 +1304,8 @@
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <h3 class="text-sm font-semibold text-white leading-snug">${ex.name}</h3>
-                  <p class="text-[11px] text-zinc-400">${ex.group}${activeId !== planItem.id ? ' · <span class="text-amber-400">Getauscht</span>' : ''}</p>
+                  <p class="text-[11px] text-zinc-400">${ex.group}${ex.unilateral ? ' · <span class="text-violet-300">Unilateral (0,5 Satz)</span>' : ''}${activeId !== planItem.id ? ' · <span class="text-amber-400">Getauscht</span>' : ''}</p>
+                  ${ex.desc ? `<p class="text-[10px] text-zinc-500 mt-0.5 leading-snug">${ex.desc}</p>` : ''}
                 </div>
                 <button data-swapkey="${swapKey}" data-slot="${planItem.id}" data-itemidx="${itemIdx}" class="swap-btn shrink-0 rounded-lg border border-zinc-700/80 bg-zinc-900 px-2 py-1 text-[10px] font-medium text-zinc-300 hover:text-white hover:border-zinc-500 transition">
                   Alternative
@@ -867,10 +1323,9 @@
         listEl.appendChild(card);
       });
 
-      document.getElementById('progressSetsText').textContent = `${doneSets}/${totalSets}`;
+      document.getElementById('progressSetsText').textContent = `${fmtSetCount(doneSets)}/${fmtSetCount(totalSets)}`;
       document.getElementById('progressVolText').textContent = `${Math.round(totalVol)} kg`;
 
-      // Bind card events
       listEl.querySelectorAll('.weight-trigger').forEach(btn => {
         btn.addEventListener('click', () => openWeightModal(btn.dataset.ex, Number(btn.dataset.idx)));
       });
@@ -1035,11 +1490,18 @@
       const list = document.getElementById('plansList');
       list.innerHTML = state.plans.map(plan => {
         const isEditing = plan.id === editingPlanId;
+        const muscles = [...getPlanMuscles(plan)];
+        const muscleText = muscles.length ? ` · ${muscles.join(', ')}` : '';
         return `
-          <div class="rounded-2xl border ${isEditing ? 'border-violet-500/50 bg-violet-500/[0.04]' : 'border-zinc-800 bg-[#18181b]'} p-3.5 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <div class="text-sm font-semibold text-white truncate">${plan.name}</div>
-              <div class="text-[11px] text-zinc-400">${plan.items.length} Übungen</div>
+          <div class="rounded-2xl border ${isEditing ? 'border-violet-500/50 bg-violet-500/[0.04]' : 'border-zinc-800 bg-[#18181b]'} p-3.5 flex items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1 flex items-center gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-semibold text-white truncate">${plan.name}</div>
+                <div class="text-[11px] text-zinc-400 truncate">${plan.items.length} Übungen${muscleText}</div>
+              </div>
+              <div class="shrink-0 rounded-xl border border-zinc-800 bg-zinc-900/90 p-1">
+                ${getPlanMuscleSvg(plan, 'w-8 h-8')}
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button data-edit="${plan.id}" class="plan-edit-btn rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 hover:border-violet-500">Bearbeiten</button>
@@ -1147,7 +1609,8 @@
         btn.addEventListener('click', () => {
           const plan = state.plans.find(p => p.id === editingPlanId);
           if (plan) {
-            plan.items.push({ id: btn.dataset.addlib, sets: 2, alts: [] });
+            const ex = EX_MAP[btn.dataset.addlib];
+            plan.items.push({ id: btn.dataset.addlib, sets: ex && ex.unilateral ? 4 : 2, alts: [] });
             saveState();
             renderPlansTab();
             showToast('Übung hinzugefügt');
@@ -1187,7 +1650,8 @@
         btn.addEventListener('click', () => {
           const plan = state.plans.find(p => p.id === editingPlanId);
           if (plan) {
-            plan.items.push({ id: btn.dataset.pickadd, sets: 2, alts: [] });
+            const ex = EX_MAP[btn.dataset.pickadd];
+            plan.items.push({ id: btn.dataset.pickadd, sets: ex && ex.unilateral ? 4 : 2, alts: [] });
             saveState();
             document.getElementById('addExModal').classList.add('hidden');
             renderPlansTab();
@@ -1256,7 +1720,7 @@
       let labels = [];
       let dataPoints = [];
       let avgLine = null;
-      let color = '#a78bfa';
+      const color = '#a78bfa';
       let title = '';
       let subtitle = '';
       let badge = '—';
@@ -1338,21 +1802,38 @@
       });
 
       const rec = document.getElementById('recentSessionsList');
-      rec.innerHTML = [...sorted].reverse().slice(0, 8).map(s => `
+      rec.innerHTML = [...sorted].reverse().slice(0, 8).map(s => {
+        const isSteady = s.type === 'cardio' && s.cardioType === 'steady';
+        const extra = isSteady
+          ? `${s.distanceKm ? ` · ${s.distanceKm} km` : ''}${s.avgHr ? ` · ${s.avgHr} bpm` : ''}`
+          : (s.type === 'cardio' ? ` · ${s.intervals || 0} Intervalle` : '');
+        const badgeText = isSteady ? 'Steady' : (s.type === 'cardio' ? 'Cardio' : `${s.totalVolume || 0} kg`);
+        const badgeCls = isSteady ? 'text-emerald-400' : (s.type === 'cardio' ? 'text-violet-300' : 'text-violet-400');
+        return `
         <div class="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-xs">
-          <div>
-            <div class="font-semibold text-white">${s.planName || 'Training'}</div>
-            <div class="text-[11px] text-zinc-400">${s.date} · ${s.durationMin} Min.</div>
+          <div class="min-w-0 pr-2">
+            <div class="font-semibold text-white truncate">${s.planName || 'Training'}</div>
+            <div class="text-[11px] text-zinc-400">${s.date} · ${s.durationMin} Min.${extra}</div>
           </div>
-          <div class="font-semibold text-violet-400 tabular-nums">${s.totalVolume || 0} kg</div>
+          <div class="font-semibold ${badgeCls} tabular-nums shrink-0">${badgeText}</div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // ==================== NAVIGATION & SETTINGS ====================
+    function updateTimeoutButtons() {
+      document.querySelectorAll('.timeout-btn').forEach(btn => {
+        const active = Number(btn.dataset.timeout) === Number(state.timeoutMinutes);
+        btn.className = active
+          ? 'timeout-btn flex-1 rounded-xl border py-2 text-xs font-semibold transition border-violet-500 bg-violet-500/20 text-violet-300'
+          : 'timeout-btn flex-1 rounded-xl border py-2 text-xs font-semibold transition border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200';
+      });
+    }
+
     function switchTab(tab) {
       state.activeTab = tab;
-      ['workout', 'plans', 'progress', 'settings'].forEach(t => {
+      ['workout', 'plans', 'cardio', 'progress', 'settings'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1365,15 +1846,6 @@
       if (tab === 'plans') renderPlansTab();
       if (tab === 'progress') renderProgressTab();
       if (tab === 'settings') updateTimeoutButtons();
-    }
-
-    function updateTimeoutButtons() {
-      document.querySelectorAll('.timeout-btn').forEach(btn => {
-        const active = Number(btn.dataset.timeout) === Number(state.timeoutMinutes);
-        btn.className = active
-          ? 'timeout-btn flex-1 rounded-xl border border-violet-500 bg-violet-500/15 py-2 text-xs font-semibold text-violet-300'
-          : 'timeout-btn flex-1 rounded-xl border border-zinc-700 bg-zinc-900 py-2 text-xs font-semibold text-zinc-400';
-      });
     }
 
     function openManualModal() {
@@ -1436,6 +1908,39 @@
       });
       document.getElementById('addExCloseBtn').addEventListener('click', () => document.getElementById('addExModal').classList.add('hidden'));
       document.getElementById('addExSearchInput').addEventListener('input', renderAddExModal);
+
+      // New Exercise Modal
+      const closeNewExModal = () => document.getElementById('newExModal').classList.add('hidden');
+      document.getElementById('openNewExModalBtn').addEventListener('click', () => {
+        document.getElementById('newExName').value = '';
+        document.getElementById('newExWeight').value = '20';
+        document.getElementById('newExReps').value = '10';
+        document.getElementById('newExUnilateral').checked = false;
+        document.getElementById('newExModal').classList.remove('hidden');
+      });
+      document.getElementById('newExCloseBtn').addEventListener('click', closeNewExModal);
+      document.getElementById('newExCancelBtn').addEventListener('click', closeNewExModal);
+      document.getElementById('newExSaveBtn').addEventListener('click', () => {
+        const name = (document.getElementById('newExName').value || '').trim();
+        if (!name) {
+          showToast('Bitte einen Namen eingeben');
+          return;
+        }
+        const group = document.getElementById('newExGroup').value;
+        const defaultWeight = Math.max(0, Number(document.getElementById('newExWeight').value) || 0);
+        const defaultReps = Math.max(1, Number(document.getElementById('newExReps').value) || 10);
+        const unilateral = document.getElementById('newExUnilateral').checked;
+        const newEx = { id: 'custom_' + Date.now(), name, group, defaultWeight, defaultReps, unilateral };
+        if (!Array.isArray(state.customExercises)) state.customExercises = [];
+        state.customExercises.push(newEx);
+        EXERCISES.push(newEx);
+        EX_MAP[newEx.id] = newEx;
+        saveState();
+        closeNewExModal();
+        renderPlansTab();
+        showToast(`„${name}“ erstellt`);
+      });
+
       document.getElementById('editAltsSearch').addEventListener('input', renderEditAltsList);
       document.getElementById('editAltsCloseBtn').addEventListener('click', () => {
         const plan = state.plans.find(p => p.id === editAltsCtx.planId);
@@ -1519,7 +2024,565 @@
       switchTab(state.activeTab || 'workout');
       updateTimers();
       timerInterval = setInterval(updateTimers, 1000);
+      initCardioIntervalTimer();
+      initSteadyStateCardio();
     };
+
+    // ==================== CARDIO INTERVAL TIMER ====================
+    const ivConfig = { warmup: 300, phase1: 120, phase2: 180, cooldown: 300 };
+    let ivState = {
+      phase: 'warmup',
+      intervalNum: 1,
+      remainingMs: 300 * 1000,
+      phaseTotalMs: 300 * 1000,
+      totalElapsedMs: 0,
+      running: false,
+      sound: true,
+      tickId: null,
+      lastTick: null,
+      audioCtx: null,
+      wakeLock: null
+    };
+
+    function ivFmtDuration(sec) {
+      const sTotal = Math.max(0, Math.round(sec));
+      const m = Math.floor(sTotal / 60);
+      const s = sTotal % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function ivUpdateConfigUI() {
+      document.getElementById('ivCfgWarmup').textContent = ivFmtDuration(ivConfig.warmup);
+      document.getElementById('ivCfgPhase1').textContent = ivFmtDuration(ivConfig.phase1);
+      document.getElementById('ivCfgPhase2').textContent = ivFmtDuration(ivConfig.phase2);
+      document.getElementById('ivCfgCooldown').textContent = ivFmtDuration(ivConfig.cooldown);
+    }
+
+    function ivInitAudio() {
+      if (!ivState.audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ivState.audioCtx = new AC();
+      }
+      if (ivState.audioCtx && ivState.audioCtx.state === 'suspended') {
+        ivState.audioCtx.resume();
+      }
+    }
+
+    function ivBeep(freq = 880, dur = 0.15, count = 1, gap = 0.1) {
+      if (!ivState.sound) return;
+      try {
+        ivInitAudio();
+        if (!ivState.audioCtx) return;
+        let t = ivState.audioCtx.currentTime;
+        for (let i = 0; i < count; i++) {
+          const osc = ivState.audioCtx.createOscillator();
+          const gain = ivState.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(ivState.audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur);
+          t += dur + gap;
+        }
+      } catch (e) {}
+    }
+
+    function ivVibrate(pattern) {
+      if ('vibrate' in navigator) {
+        try { navigator.vibrate(pattern); } catch (e) {}
+      }
+    }
+
+    async function ivRequestWakeLock() {
+      if ('wakeLock' in navigator) {
+        try { ivState.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+      }
+    }
+
+    async function ivReleaseWakeLock() {
+      if (ivState.wakeLock) {
+        try { await ivState.wakeLock.release(); ivState.wakeLock = null; } catch (e) {}
+      }
+    }
+
+    function ivSetPhase(phase, resetInterval = false) {
+      ivState.phase = phase;
+      if (resetInterval) ivState.intervalNum = 1;
+      const secs = phase === 'warmup' ? ivConfig.warmup
+        : phase === 'phase1' ? ivConfig.phase1
+        : phase === 'phase2' ? ivConfig.phase2
+        : ivConfig.cooldown;
+      ivState.phaseTotalMs = Math.max(1, secs) * 1000;
+      ivState.remainingMs = ivState.phaseTotalMs;
+      ivUpdateUI();
+    }
+
+    function ivUpdateUI() {
+      const badge = document.getElementById('ivBadge');
+      const label = document.getElementById('ivPhaseLabel');
+      const sub = document.getElementById('ivPhaseSub');
+      const glow = document.getElementById('ivGlow');
+      const bar = document.getElementById('ivProgressBar');
+      const nextText = document.getElementById('ivNextText');
+      const nextDot = document.getElementById('ivNextDot');
+
+      let bText = '', lText = '', sText = '', nText = '', accent = 'violet';
+      if (ivState.phase === 'warmup') {
+        bText = 'Warm-Up'; lText = 'Warm-Up'; sText = `${ivFmtDuration(ivConfig.warmup)} Min.`;
+        nText = `Danach: Phase 1 (${ivFmtDuration(ivConfig.phase1)} Min.)`; accent = 'violet';
+      } else if (ivState.phase === 'phase1') {
+        bText = `Intervall ${ivState.intervalNum}`; lText = 'Phase 1'; sText = `${ivFmtDuration(ivConfig.phase1)} Min.`;
+        nText = `Danach: Phase 2 (${ivFmtDuration(ivConfig.phase2)} Min.)`; accent = 'violet';
+      } else if (ivState.phase === 'phase2') {
+        bText = `Intervall ${ivState.intervalNum}`; lText = 'Phase 2'; sText = `${ivFmtDuration(ivConfig.phase2)} Min.`;
+        nText = `Danach: Intervall ${ivState.intervalNum + 1} (${ivFmtDuration(ivConfig.phase1)} Min.)`; accent = 'fuchsia';
+      } else {
+        bText = 'Cooldown'; lText = 'Cooldown'; sText = `${ivFmtDuration(ivConfig.cooldown)} Min.`;
+        nText = 'Danach: Training fertig'; accent = 'emerald';
+      }
+
+      badge.textContent = bText;
+      label.textContent = lText;
+      sub.textContent = sText;
+      nextText.textContent = nText;
+
+      if (accent === 'fuchsia') {
+        badge.className = 'rounded-full border border-fuchsia-500/40 bg-fuchsia-500/15 px-3.5 py-1 text-xs font-bold text-fuchsia-300';
+        label.className = 'text-sm font-extrabold uppercase tracking-widest text-fuchsia-400';
+        glow.className = 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-52 w-52 rounded-full bg-fuchsia-500/15 blur-3xl transition-colors duration-500';
+        bar.className = 'h-full bg-fuchsia-500 rounded-full transition-[width] duration-200';
+        nextDot.className = 'h-2 w-2 rounded-full bg-violet-400';
+      } else if (accent === 'emerald') {
+        badge.className = 'rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1 text-xs font-bold text-emerald-300';
+        label.className = 'text-sm font-extrabold uppercase tracking-widest text-emerald-400';
+        glow.className = 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-52 w-52 rounded-full bg-emerald-500/15 blur-3xl transition-colors duration-500';
+        bar.className = 'h-full bg-emerald-500 rounded-full transition-[width] duration-200';
+        nextDot.className = 'h-2 w-2 rounded-full bg-emerald-400';
+      } else {
+        badge.className = 'rounded-full border border-violet-500/40 bg-violet-500/15 px-3.5 py-1 text-xs font-bold text-violet-300';
+        label.className = 'text-sm font-extrabold uppercase tracking-widest text-violet-400';
+        glow.className = 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-52 w-52 rounded-full bg-violet-500/15 blur-3xl transition-colors duration-500';
+        bar.className = 'h-full bg-violet-500 rounded-full transition-[width] duration-200';
+        nextDot.className = 'h-2 w-2 rounded-full bg-fuchsia-400';
+      }
+
+      const remSec = Math.max(0, Math.ceil(ivState.remainingMs / 1000));
+      const elapSec = Math.max(0, Math.floor((ivState.phaseTotalMs - ivState.remainingMs) / 1000));
+      const pct = Math.min(100, Math.max(0, ((ivState.phaseTotalMs - ivState.remainingMs) / ivState.phaseTotalMs) * 100));
+
+      document.getElementById('ivTimerDisplay').textContent = fmtTime(remSec);
+      document.getElementById('ivProgressBar').style.width = `${pct}%`;
+      document.getElementById('ivProgressElapsed').textContent = fmtTime(elapSec);
+      document.getElementById('ivProgressTotal').textContent = fmtTime(ivState.phaseTotalMs / 1000);
+      document.getElementById('ivTotalElapsed').textContent = fmtTime(Math.floor(ivState.totalElapsedMs / 1000));
+    }
+
+    function ivNextPhase() {
+      if (ivState.phase === 'warmup') {
+        ivSetPhase(ivConfig.phase1 > 0 ? 'phase1' : 'phase2');
+        ivBeep(660, 0.18, 2, 0.1);
+        ivVibrate([200, 100, 200]);
+      } else if (ivState.phase === 'phase1') {
+        ivSetPhase('phase2');
+        ivBeep(660, 0.18, 2, 0.1);
+        ivVibrate([200, 100, 200]);
+      } else if (ivState.phase === 'phase2') {
+        ivState.intervalNum++;
+        ivSetPhase('phase1');
+        ivBeep(880, 0.2, 3, 0.1);
+        ivVibrate([300, 100, 300, 100, 300]);
+      } else {
+        ivFinishAndSave();
+      }
+    }
+
+    function ivStart() {
+      if (ivState.running) return;
+      ivInitAudio();
+      ivRequestWakeLock();
+      ivState.running = true;
+      ivState.lastTick = Date.now();
+      document.getElementById('ivStartBtn').disabled = true;
+      document.getElementById('ivStopBtn').disabled = false;
+      ivState.tickId = setInterval(() => {
+        if (!ivState.running) return;
+        const now = Date.now();
+        const delta = now - ivState.lastTick;
+        ivState.lastTick = now;
+        ivState.remainingMs -= delta;
+        ivState.totalElapsedMs += delta;
+        if (ivState.remainingMs <= 0) {
+          ivNextPhase();
+          ivState.lastTick = Date.now();
+        } else {
+          ivUpdateUI();
+        }
+      }, 150);
+    }
+
+    function ivStop() {
+      ivState.running = false;
+      clearInterval(ivState.tickId);
+      ivState.tickId = null;
+      ivReleaseWakeLock();
+      document.getElementById('ivStartBtn').disabled = false;
+      document.getElementById('ivStopBtn').disabled = true;
+    }
+
+    function ivFinishAndSave() {
+      ivStop();
+      const durMin = Math.max(1, Math.round(ivState.totalElapsedMs / 60000));
+      state.history.push({
+        id: 'cardio_' + Date.now(),
+        type: 'cardio',
+        date: new Date().toISOString().slice(0, 10),
+        planId: 'cardio_interval',
+        planName: `Cardio: Intervall (${ivFmtDuration(ivConfig.phase1)}/${ivFmtDuration(ivConfig.phase2)} Min.)`,
+        durationMin: durMin,
+        totalVolume: 0,
+        intervals: ivState.intervalNum,
+        exercises: {}
+      });
+      saveState();
+      ivState.totalElapsedMs = 0;
+      document.getElementById('cardioTimerView').classList.add('hidden');
+      document.getElementById('cardioMenuView').classList.remove('hidden');
+      showToast(`Cardio gespeichert (${durMin} Min.)`);
+    }
+
+    function initCardioIntervalTimer() {
+      document.getElementById('openIntervalSetupBtn').addEventListener('click', () => {
+        ivUpdateConfigUI();
+        document.getElementById('intervalSetupModal').classList.remove('hidden');
+      });
+      const closeSetup = () => document.getElementById('intervalSetupModal').classList.add('hidden');
+      document.getElementById('ivSetupCloseBtn').addEventListener('click', closeSetup);
+      document.getElementById('ivSetupCancelBtn').addEventListener('click', closeSetup);
+
+      document.querySelectorAll('.iv-adj-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.ivkey;
+          const delta = Number(btn.dataset.delta);
+          const minVal = (key === 'warmup' || key === 'cooldown') ? 0 : 30;
+          ivConfig[key] = Math.max(minVal, Math.min(3600, ivConfig[key] + delta));
+          ivUpdateConfigUI();
+        });
+      });
+
+      document.getElementById('ivSetupStartBtn').addEventListener('click', () => {
+        closeSetup();
+        ivState.totalElapsedMs = 0;
+        ivState.intervalNum = 1;
+        const startPhase = ivConfig.warmup > 0 ? 'warmup' : 'phase1';
+        ivSetPhase(startPhase, true);
+        document.getElementById('cardioMenuView').classList.add('hidden');
+        document.getElementById('cardioTimerView').classList.remove('hidden');
+        ivStart();
+      });
+
+      document.getElementById('ivStartBtn').addEventListener('click', ivStart);
+      document.getElementById('ivStopBtn').addEventListener('click', ivStop);
+      document.getElementById('ivResetBtn').addEventListener('click', () => {
+        ivStop();
+        ivState.totalElapsedMs = 0;
+        ivSetPhase(ivConfig.warmup > 0 ? 'warmup' : 'phase1', true);
+        showToast('Intervall-Timer zurückgesetzt');
+      });
+      document.getElementById('ivBackBtn').addEventListener('click', () => {
+        ivStop();
+        document.getElementById('cardioTimerView').classList.add('hidden');
+        document.getElementById('cardioMenuView').classList.remove('hidden');
+      });
+      document.getElementById('ivSkipCooldownBtn').addEventListener('click', () => {
+        if (ivConfig.cooldown <= 0) {
+          showToast('Cooldown ist auf 0:00 gestellt');
+          return;
+        }
+        ivSetPhase('cooldown');
+        ivBeep(520, 0.2, 2, 0.1);
+        showToast('Cooldown gestartet');
+      });
+      document.getElementById('ivFinishSaveBtn').addEventListener('click', ivFinishAndSave);
+      document.getElementById('ivSoundBtn').addEventListener('click', () => {
+        ivState.sound = !ivState.sound;
+        document.getElementById('ivIconSoundOn').classList.toggle('hidden', !ivState.sound);
+        document.getElementById('ivIconSoundOff').classList.toggle('hidden', ivState.sound);
+        showToast(ivState.sound ? 'Ton aktiviert' : 'Ton stummgeschaltet');
+      });
+    }
+
+    // ==================== CARDIO STEADY STATE ====================
+    const SS_DEVICES = ['Laufband', 'Ergometer / Rad', 'Crosstrainer', 'Rudergerät', 'Stairmaster', 'Draußen'];
+    const ssConfig = {
+      device: 'Laufband',
+      mode: 'countdown', // 'countdown' | 'open'
+      targetMin: 30,
+      note: ''
+    };
+    const ssState = {
+      elapsedMs: 0,
+      targetMs: 30 * 60 * 1000,
+      running: false,
+      completed: false,
+      sound: true,
+      tickId: null,
+      lastTick: null,
+      wakeLock: null
+    };
+
+    function ssRenderDeviceChips() {
+      const container = document.getElementById('ssDeviceChips');
+      container.innerHTML = SS_DEVICES.map(dev => {
+        const active = dev === ssConfig.device;
+        return `<button data-ssdev="${dev}" class="rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${active ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300' : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'}">${dev}</button>`;
+      }).join('');
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ssConfig.device = btn.dataset.ssdev;
+          ssRenderDeviceChips();
+        });
+      });
+    }
+
+    function ssUpdateSetupUI() {
+      ssRenderDeviceChips();
+      document.querySelectorAll('.ss-mode-btn').forEach(btn => {
+        const active = btn.dataset.ssmode === ssConfig.mode;
+        btn.className = active
+          ? 'ss-mode-btn rounded-lg py-2 text-xs font-semibold transition bg-zinc-800 text-emerald-300 border border-zinc-700'
+          : 'ss-mode-btn rounded-lg py-2 text-xs font-semibold transition text-zinc-400 hover:text-zinc-200 border border-transparent';
+      });
+      document.getElementById('ssTargetDurationWrap').classList.toggle('hidden', ssConfig.mode !== 'countdown');
+      document.getElementById('ssCfgDuration').textContent = `${ssConfig.targetMin} Min`;
+      document.querySelectorAll('.ss-quick-btn').forEach(btn => {
+        const active = Number(btn.dataset.ssquick) === ssConfig.targetMin;
+        btn.className = active
+          ? 'ss-quick-btn flex-1 rounded-xl border border-emerald-500/60 bg-emerald-500/15 py-1.5 text-xs font-semibold text-emerald-300 transition'
+          : 'ss-quick-btn flex-1 rounded-xl border border-zinc-800 bg-zinc-900 py-1.5 text-xs font-semibold text-zinc-300 hover:border-emerald-500/60 transition';
+      });
+    }
+
+    async function ssRequestWakeLock() {
+      if ('wakeLock' in navigator) {
+        try { ssState.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+      }
+    }
+
+    async function ssReleaseWakeLock() {
+      if (ssState.wakeLock) {
+        try { await ssState.wakeLock.release(); ssState.wakeLock = null; } catch (e) {}
+      }
+    }
+
+    function ssUpdateUI() {
+      const modeLabel = ssConfig.mode === 'countdown' ? 'Zielzeit' : 'Offen';
+      document.getElementById('ssBadge').textContent = `${ssConfig.device} · ${modeLabel}`;
+      const noteEl = document.getElementById('ssNoteDisplay');
+      noteEl.textContent = ssConfig.note || '';
+
+      const statusEl = document.getElementById('ssStatusLabel');
+      const glowEl = document.getElementById('ssGlow');
+      const barEl = document.getElementById('ssProgressBar');
+      const modeDot = document.getElementById('ssModeDot');
+      const modeInfo = document.getElementById('ssModeInfo');
+
+      if (ssState.completed) {
+        statusEl.textContent = 'Ziel erreicht!';
+        statusEl.className = 'text-sm font-extrabold uppercase tracking-widest text-emerald-300';
+        glowEl.className = 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-56 w-56 rounded-full bg-emerald-400/25 blur-3xl transition-colors duration-500';
+      } else if (ssState.running) {
+        statusEl.textContent = 'Steady State läuft';
+        statusEl.className = 'text-sm font-extrabold uppercase tracking-widest text-emerald-400';
+        glowEl.className = 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-52 w-52 rounded-full bg-emerald-500/15 blur-3xl transition-colors duration-500';
+      } else {
+        statusEl.textContent = 'Pausiert';
+        statusEl.className = 'text-sm font-extrabold uppercase tracking-widest text-zinc-400';
+        glowEl.className = 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-52 w-52 rounded-full bg-emerald-500/10 blur-3xl transition-colors duration-500';
+      }
+
+      const elapsedSec = Math.floor(ssState.elapsedMs / 1000);
+      if (ssConfig.mode === 'countdown') {
+        const remMs = Math.max(0, ssState.targetMs - ssState.elapsedMs);
+        const remSec = Math.ceil(remMs / 1000);
+        const pct = Math.min(100, Math.max(0, (ssState.elapsedMs / ssState.targetMs) * 100));
+        document.getElementById('ssTimerDisplay').textContent = fmtTime(remSec);
+        barEl.style.width = `${pct}%`;
+        barEl.className = 'h-full bg-emerald-500 rounded-full transition-[width] duration-200';
+        document.getElementById('ssProgressElapsed').textContent = fmtTime(elapsedSec);
+        document.getElementById('ssProgressRight').textContent = fmtTime(Math.floor(ssState.targetMs / 1000));
+        modeDot.className = 'h-2 w-2 rounded-full bg-emerald-400';
+        modeInfo.textContent = `Modus: Countdown ${ssConfig.targetMin} Min.`;
+      } else {
+        document.getElementById('ssTimerDisplay').textContent = fmtTime(elapsedSec);
+        barEl.style.width = ssState.elapsedMs > 0 ? '100%' : '0%';
+        barEl.className = ssState.running
+          ? 'h-full bg-emerald-500/70 rounded-full animate-pulse transition-[width] duration-200'
+          : 'h-full bg-emerald-500/40 rounded-full transition-[width] duration-200';
+        document.getElementById('ssProgressElapsed').textContent = fmtTime(elapsedSec);
+        document.getElementById('ssProgressRight').textContent = 'Offen';
+        modeDot.className = 'h-2 w-2 rounded-full bg-emerald-400';
+        modeInfo.textContent = 'Modus: Offene Stoppuhr';
+      }
+    }
+
+    function ssStart() {
+      if (ssState.running) return;
+      ivInitAudio();
+      ssRequestWakeLock();
+      ssState.running = true;
+      ssState.completed = false;
+      ssState.lastTick = Date.now();
+      document.getElementById('ssStartBtn').disabled = true;
+      document.getElementById('ssStopBtn').disabled = false;
+      ssUpdateUI();
+      ssState.tickId = setInterval(() => {
+        if (!ssState.running) return;
+        const now = Date.now();
+        const delta = now - ssState.lastTick;
+        ssState.lastTick = now;
+        ssState.elapsedMs += delta;
+        if (ssConfig.mode === 'countdown' && ssState.elapsedMs >= ssState.targetMs) {
+          ssState.elapsedMs = ssState.targetMs;
+          ssState.completed = true;
+          ssStop();
+          if (ssState.sound) {
+            const prev = ivState.sound;
+            ivState.sound = true;
+            ivBeep(880, 0.22, 3, 0.12);
+            ivState.sound = prev;
+          }
+          ivVibrate([300, 120, 300, 120, 300]);
+          showToast('Steady State Zielzeit erreicht!');
+        }
+        ssUpdateUI();
+      }, 150);
+    }
+
+    function ssStop() {
+      ssState.running = false;
+      clearInterval(ssState.tickId);
+      ssState.tickId = null;
+      ssReleaseWakeLock();
+      document.getElementById('ssStartBtn').disabled = false;
+      document.getElementById('ssStopBtn').disabled = true;
+      ssUpdateUI();
+    }
+
+    function ssSaveSession(withDetails) {
+      const durMin = Math.max(1, Math.round(ssState.elapsedMs / 60000));
+      const distVal = withDetails ? parseFloat(document.getElementById('ssFinishDist').value) : NaN;
+      const hrVal = withDetails ? parseInt(document.getElementById('ssFinishHr').value, 10) : NaN;
+      const calVal = withDetails ? parseInt(document.getElementById('ssFinishCal').value, 10) : NaN;
+
+      state.history.push({
+        id: 'steady_' + Date.now(),
+        type: 'cardio',
+        cardioType: 'steady',
+        date: new Date().toISOString().slice(0, 10),
+        planId: 'cardio_steady',
+        planName: `Steady State: ${ssConfig.device}`,
+        durationMin: durMin,
+        distanceKm: Number.isFinite(distVal) && distVal > 0 ? Number(distVal.toFixed(1)) : null,
+        avgHr: Number.isFinite(hrVal) && hrVal > 0 ? hrVal : null,
+        calories: Number.isFinite(calVal) && calVal > 0 ? calVal : null,
+        note: ssConfig.note || '',
+        totalVolume: 0,
+        exercises: {}
+      });
+      saveState();
+      ssState.elapsedMs = 0;
+      ssState.completed = false;
+      document.getElementById('steadyFinishModal').classList.add('hidden');
+      document.getElementById('cardioSteadyView').classList.add('hidden');
+      document.getElementById('cardioMenuView').classList.remove('hidden');
+      showToast(`Steady State gespeichert (${durMin} Min.)`);
+    }
+
+    function initSteadyStateCardio() {
+      const closeSetup = () => document.getElementById('steadySetupModal').classList.add('hidden');
+
+      document.getElementById('openSteadySetupBtn').addEventListener('click', () => {
+        document.getElementById('ssNoteInput').value = ssConfig.note || '';
+        ssUpdateSetupUI();
+        document.getElementById('steadySetupModal').classList.remove('hidden');
+      });
+      document.getElementById('ssSetupCloseBtn').addEventListener('click', closeSetup);
+      document.getElementById('ssSetupCancelBtn').addEventListener('click', closeSetup);
+
+      document.querySelectorAll('.ss-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ssConfig.mode = btn.dataset.ssmode;
+          ssUpdateSetupUI();
+        });
+      });
+
+      document.getElementById('ssDurMinusBtn').addEventListener('click', () => {
+        ssConfig.targetMin = Math.max(5, ssConfig.targetMin - 5);
+        ssUpdateSetupUI();
+      });
+      document.getElementById('ssDurPlusBtn').addEventListener('click', () => {
+        ssConfig.targetMin = Math.min(180, ssConfig.targetMin + 5);
+        ssUpdateSetupUI();
+      });
+      document.querySelectorAll('.ss-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ssConfig.targetMin = Number(btn.dataset.ssquick);
+          ssUpdateSetupUI();
+        });
+      });
+
+      document.getElementById('ssSetupStartBtn').addEventListener('click', () => {
+        ssConfig.note = (document.getElementById('ssNoteInput').value || '').trim();
+        ssState.elapsedMs = 0;
+        ssState.completed = false;
+        ssState.targetMs = ssConfig.targetMin * 60 * 1000;
+        closeSetup();
+        document.getElementById('cardioMenuView').classList.add('hidden');
+        document.getElementById('cardioTimerView').classList.add('hidden');
+        document.getElementById('cardioSteadyView').classList.remove('hidden');
+        ssStart();
+      });
+
+      document.getElementById('ssStartBtn').addEventListener('click', ssStart);
+      document.getElementById('ssStopBtn').addEventListener('click', ssStop);
+      document.getElementById('ssResetBtn').addEventListener('click', () => {
+        ssStop();
+        ssState.elapsedMs = 0;
+        ssState.completed = false;
+        ssUpdateUI();
+        showToast('Timer zurückgesetzt');
+      });
+      document.getElementById('ssBackBtn').addEventListener('click', () => {
+        ssStop();
+        document.getElementById('cardioSteadyView').classList.add('hidden');
+        document.getElementById('cardioMenuView').classList.remove('hidden');
+      });
+      document.getElementById('ssSoundBtn').addEventListener('click', () => {
+        ssState.sound = !ssState.sound;
+        document.getElementById('ssIconSoundOn').classList.toggle('hidden', !ssState.sound);
+        document.getElementById('ssIconSoundOff').classList.toggle('hidden', ssState.sound);
+        showToast(ssState.sound ? 'Ton aktiviert' : 'Ton stummgeschaltet');
+      });
+
+      document.getElementById('ssFinishSaveBtn').addEventListener('click', () => {
+        ssStop();
+        const durMin = Math.max(1, Math.round(ssState.elapsedMs / 60000));
+        document.getElementById('ssFinishSummary').textContent = `${ssConfig.device} · ${durMin} Min.`;
+        document.getElementById('ssFinishDist').value = '';
+        document.getElementById('ssFinishHr').value = '';
+        document.getElementById('ssFinishCal').value = '';
+        document.getElementById('steadyFinishModal').classList.remove('hidden');
+      });
+      document.getElementById('ssFinishCloseBtn').addEventListener('click', () => {
+        document.getElementById('steadyFinishModal').classList.add('hidden');
+      });
+      document.getElementById('ssFinishSkipBtn').addEventListener('click', () => ssSaveSession(false));
+      document.getElementById('ssFinishConfirmBtn').addEventListener('click', () => ssSaveSession(true));
+    }
   </script>
 </body>
 </html>
