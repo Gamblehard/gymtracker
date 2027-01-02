@@ -133,25 +133,39 @@
       <!-- Brand Logo Banner -->
       <div class="h-12 flex items-center justify-center overflow-hidden max-w-full">
         <img
-          src="image_3b547b.png"
+          src="image_bd60de.jpg"
           alt="Gambleschlunds Gym Tracker"
           class="h-full w-auto max-w-full object-contain object-center"
           onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
         />
         <div class="hidden items-center justify-center gap-2.5 h-full">
-          <svg class="h-8 w-8 shrink-0 drop-shadow-[0_0_8px_rgba(167,139,250,0.65)]" viewBox="0 0 64 64" fill="none">
-            <rect x="6" y="22" width="4" height="20" rx="2" fill="#a78bfa"/>
-            <rect x="12" y="18" width="5" height="28" rx="2.5" fill="#8b5cf6"/>
-            <rect x="47" y="18" width="5" height="28" rx="2.5" fill="#8b5cf6"/>
-            <rect x="54" y="22" width="4" height="20" rx="2" fill="#a78bfa"/>
-            <rect x="17" y="29" width="30" height="6" rx="2" fill="#c4b5fd"/>
-            <path d="M18 24 L27 16 L34 21 L45 10" stroke="#c4b5fd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <polyline points="39 10 45 10 45 16" stroke="#c4b5fd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="32" y="49" text-anchor="middle" fill="#a78bfa" font-family="Inter, sans-serif" font-weight="800" font-size="22" stroke="#0d0d12" stroke-width="1.2">G</text>
+          <!-- Custom SVG Fallback: Strong Zero Can + Barbell -->
+          <svg class="h-11 w-11 shrink-0 drop-shadow-[0_0_8px_rgba(167,139,250,0.75)]" viewBox="0 0 64 64" fill="none">
+            <!-- Straw -->
+            <path d="M35 16 L39 7 L47 5" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Can Body -->
+            <rect x="21" y="16" width="22" height="32" rx="4" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+            <!-- Can Top Rim -->
+            <ellipse cx="32" cy="16" rx="11" ry="2.6" fill="#2e1065" stroke="#c4b5fd" stroke-width="1.6"/>
+            <ellipse cx="32" cy="15.8" rx="4" ry="1.1" fill="#a78bfa" opacity="0.6"/>
+            <!-- Purple Liquid / Slice Accent -->
+            <path d="M22 25 Q32 21 42 25 L42 44 Q32 46 22 44 Z" fill="#6d28d9" opacity="0.65"/>
+            <circle cx="35" cy="24" r="3.6" fill="#a78bfa" opacity="0.85" stroke="#e9d5ff" stroke-width="1"/>
+            <!-- Diagonal Label Banner -->
+            <rect x="20.5" y="27.5" width="23" height="10" rx="1.5" transform="rotate(-8 32 32.5)" fill="#f4f4f5"/>
+            <text x="32" y="32.2" text-anchor="middle" fill="#18181b" font-family="Inter, sans-serif" font-weight="900" font-size="4.4" transform="rotate(-8 32 32.5)">STRONG</text>
+            <text x="32" y="36.2" text-anchor="middle" fill="#4c1d95" font-family="Inter, sans-serif" font-weight="900" font-size="4.6" transform="rotate(-8 32 32.5)">ZERO</text>
+            <!-- Barbell in front of can -->
+            <rect x="6" y="42.5" width="52" height="3" rx="1.5" fill="#d4d4d8"/>
+            <rect x="9" y="37" width="4.5" height="14" rx="1.8" fill="#52525b" stroke="#c4b5fd" stroke-width="1.2"/>
+            <rect x="14.5" y="35" width="5" height="18" rx="2" fill="#3f3f46" stroke="#c4b5fd" stroke-width="1.2"/>
+            <rect x="44.5" y="35" width="5" height="18" rx="2" fill="#3f3f46" stroke="#c4b5fd" stroke-width="1.2"/>
+            <rect x="50.5" y="37" width="4.5" height="14" rx="1.8" fill="#52525b" stroke="#c4b5fd" stroke-width="1.2"/>
           </svg>
           <div class="leading-none text-left">
-            <div class="text-[10px] font-medium tracking-[0.2em] text-violet-300 uppercase">Gambleschlunds</div>
+            <div class="text-[10px] font-medium tracking-[0.22em] text-violet-300 uppercase">Gambleschlunds</div>
             <div class="text-base font-extrabold tracking-wide text-white uppercase">Gym Tracker</div>
+            <div class="mt-0.5 h-[1.5px] w-full bg-gradient-to-r from-violet-500/80 via-violet-400/50 to-transparent"></div>
           </div>
         </div>
       </div>
