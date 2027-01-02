@@ -10,10 +10,38 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gym Tracker" />
   <link rel="manifest" id="pwa-manifest" />
+  <link rel="apple-touch-icon" id="apple-touch-icon" />
+  <link rel="icon" type="image/svg+xml" id="app-favicon" />
   <script>
     (function () {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#09090b"/><rect x="88" y="196" width="32" height="120" rx="14" fill="#a78bfa"/><rect x="132" y="164" width="40" height="184" rx="18" fill="#8b5cf6"/><rect x="340" y="164" width="40" height="184" rx="18" fill="#8b5cf6"/><rect x="392" y="196" width="32" height="120" rx="14" fill="#a78bfa"/><rect x="172" y="236" width="168" height="40" rx="14" fill="#c4b5fd"/><path d="M150 190 L220 120 L276 164 L362 84" fill="none" stroke="#c4b5fd" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><polyline points="314 84 362 84 362 132" fill="none" stroke="#c4b5fd" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="#09090b"/>
+        <!-- Straw -->
+        <path d="M284 128 L318 62 L386 48" fill="none" stroke="#c4b5fd" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Can Body -->
+        <rect x="168" y="128" width="176" height="256" rx="32" fill="#1e1b4b" stroke="#a78bfa" stroke-width="16"/>
+        <!-- Can Top Rim -->
+        <ellipse cx="256" cy="128" rx="88" ry="20" fill="#2e1065" stroke="#c4b5fd" stroke-width="12"/>
+        <ellipse cx="256" cy="126" rx="32" ry="9" fill="#a78bfa" opacity="0.65"/>
+        <!-- Purple Liquid / Slice Accent -->
+        <path d="M176 200 Q256 168 336 200 L336 352 Q256 368 176 352 Z" fill="#6d28d9" opacity="0.65"/>
+        <circle cx="280" cy="192" r="28" fill="#a78bfa" opacity="0.85" stroke="#e9d5ff" stroke-width="8"/>
+        <!-- Diagonal Label Banner -->
+        <rect x="164" y="220" width="184" height="80" rx="12" transform="rotate(-8 256 260)" fill="#f4f4f5"/>
+        <text x="256" y="258" text-anchor="middle" fill="#18181b" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="35" transform="rotate(-8 256 260)">STRONG</text>
+        <text x="256" y="292" text-anchor="middle" fill="#4c1d95" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="37" transform="rotate(-8 256 260)">ZERO</text>
+        <!-- Barbell in front of can -->
+        <rect x="48" y="340" width="416" height="24" rx="12" fill="#d4d4d8"/>
+        <rect x="72" y="296" width="36" height="112" rx="14" fill="#52525b" stroke="#c4b5fd" stroke-width="10"/>
+        <rect x="116" y="280" width="40" height="144" rx="16" fill="#3f3f46" stroke="#c4b5fd" stroke-width="10"/>
+        <rect x="356" y="280" width="40" height="144" rx="16" fill="#3f3f46" stroke="#c4b5fd" stroke-width="10"/>
+        <rect x="400" y="296" width="36" height="112" rx="14" fill="#52525b" stroke="#c4b5fd" stroke-width="10"/>
+      </svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+      const appleIcon = document.getElementById('apple-touch-icon');
+      if (appleIcon) appleIcon.href = iconUrl;
+      const favicon = document.getElementById('app-favicon');
+      if (favicon) favicon.href = iconUrl;
       const manifest = {
         name: 'Gambleschlunds Gym Tracker',
         short_name: 'Gym Tracker',
